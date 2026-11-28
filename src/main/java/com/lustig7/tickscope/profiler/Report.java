@@ -103,7 +103,7 @@ public final class Report {
         int ticks = Math.max(1, ProfilerSession.elapsedTicks());
         double msPerTick = ProfilerSession.totalNanos() / 1_000_000.0 / ticks;
         return Component.literal(String.format(Locale.ROOT,
-                "=== Tickscope: %.1f s, %d ticks, block entities and entities use %.2f ms/tick (%.1f%% of the 50 ms budget) ===",
+                "=== Tickscope: %.1f s, %d ticks, %.2f ms/tick (%.1f%% of the 50 ms budget) ===",
                 ProfilerSession.elapsedTicks() / 20.0, ProfilerSession.elapsedTicks(), msPerTick, msPerTick / 50.0 * 100.0))
                 .withStyle(ChatFormatting.GOLD);
     }
@@ -121,8 +121,8 @@ public final class Report {
             if (i > n) break;
             double ms = r.stat.nanos / 1_000_000.0 / ticks;
             double share = r.stat.nanos * 100.0 / total;
-            MutableComponent line = Component.literal(String.format(Locale.ROOT, " %2d. %-34s %7.3f ms/t  %5.1f%%  (%d ticks)",
-                    i, shorten(r.label, 34), ms, share, r.stat.ticks)).withStyle(ChatFormatting.WHITE);
+            MutableComponent line = Component.literal(String.format(Locale.ROOT, " %2d. %-34s %6.3f ms/t %5.1f%%",
+                    i, shorten(r.label, 34), ms, share)).withStyle(ChatFormatting.WHITE);
             if (r.action != null) line.append(Component.literal("  ")).append(r.action);
             out.add(line);
             i++;
@@ -151,7 +151,7 @@ public final class Report {
             });
             case POSITIONS -> ProfilerSession.positions().forEach((k, st) -> {
                 BlockPos p = BlockPos.of(k.pos());
-                rows.add(new Row(String.format(Locale.ROOT, "%s %s @ %d %d %d", dimName(k.dimension()), st.type, p.getX(), p.getY(), p.getZ()),
+                rows.add(new Row(String.format(Locale.ROOT, "%s %s @ %d %d %d", dimName(k.dimension()), shortId(st.type), p.getX(), p.getY(), p.getZ()),
                         st, tpButton(k.dimension(), p.getX(), p.getY() + 1, p.getZ())));
             });
         }
@@ -178,7 +178,12 @@ public final class Report {
     }
 
     private static String dimName(ResourceKey<Level> dim) {
-        return dim.location().toString();
+        return shortId(dim.location());
+    }
+
+    /** Drops the "minecraft:" prefix to keep chat lines short. */
+    private static String shortId(ResourceLocation id) {
+        return id.getNamespace().equals("minecraft") ? id.getPath() : id.toString();
     }
 
     private static Component tpButton(ResourceKey<Level> dim, int x, int y, int z) {
