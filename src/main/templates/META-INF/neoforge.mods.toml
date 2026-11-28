@@ -1,0 +1,36 @@
+modLoader="javafml"
+loaderVersion="${loader_version_range}"
+license="${mod_license}"
+issueTrackerURL="https://github.com/lustig7/tickscope/issues"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
+displayURL="https://github.com/lustig7/tickscope"
+logoFile="logo.png"
+credits="Made with AI assistance (Claude)"
+authors="lustig7"
+# Server-side tool: vanilla/unmodded clients may join without a red X in the server list.
+displayTest="IGNORE_SERVER_VERSION"
+description='''
+In-game server lag profiler. Shows which block entities, mods and chunks eat your tick time,
+with a plain-text ranking and click-to-teleport hotspots. Zero overhead while idle.
+'''
+
+[[mixins]]
+config="${mod_id}.mixins.json"
+
+[[dependencies.${mod_id}]]
+    modId="neoforge"
+    type="required"
+    versionRange="[${neo_version},)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    type="required"
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"

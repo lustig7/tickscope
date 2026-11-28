@@ -1,0 +1,32 @@
+# Gradle
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# Minecraft dev runs (worlds, logs, configs)
+run/
+run-gametest/
+runs/
+logs/
+
+# IDEs
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.classpath
+.project
+.settings/
+bin/
+out/
+.eclipse/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets and local settings
+*.env
+.env*
+local.properties
