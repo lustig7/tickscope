@@ -9,9 +9,29 @@ public final class Stat {
     /** Block entity type, only set for position stats. */
     public ResourceLocation type;
 
-    public void add(long n) {
+    private long tickNanos;
+    private int tickIndex = -1;
+    private long worstTickNanos;
+
+    /** @param tick index of the current server tick, so time is summed per tick for the worst-tick figure */
+    public void add(long n, int tick) {
         nanos += n;
         ticks++;
+        if (tick != tickIndex) {
+            worstTickNanos = Math.max(worstTickNanos, tickNanos);
+            tickNanos = 0;
+            tickIndex = tick;
+        }
+        tickNanos += n;
+    }
+
+    /** Most time this key used up within one single server tick. 0 if not tracked. */
+    public long worstTickNanos() {
+        return Math.max(worstTickNanos, tickNanos);
+    }
+
+    public double worstTickMillis() {
+        return worstTickNanos() / 1_000_000.0;
     }
 
     public double millis() {

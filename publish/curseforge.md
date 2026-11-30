@@ -38,6 +38,7 @@ Start a short measurement and Tickscope times every block entity (hoppers, furna
 - **Rankings by mod, block entity type, entity type, chunk and exact block position**
 - **Click-to-teleport `[tp]` buttons** that take you straight to the hotspot
 - **Plain-text hints**, for example "Mod X causes 38% of the measured time" or "Chunk [12, -4] alone causes 41%"
+- **Worst single tick** shown next to every ranking row, so short spikes do not get lost in the average
 - **Share of the 50 ms tick budget**, so you see how much of a tick is used up
 - **World generation timing** per step (features, structures, surface, carvers), so you can tell when new chunks are the problem
 - **JSON report** saved to `<game dir>/tickscope/` after every session, for sharing in bug reports

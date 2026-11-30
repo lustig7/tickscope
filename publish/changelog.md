@@ -1,3 +1,7 @@
+## 0.1.2
+
+- Rankings show the worst single tick ("max x ms") for block entity types, entity types, chunks and positions, so short spikes no longer hide in the session total. Also in the JSON report as `worstTickMs`.
+
 ## 0.1.1
 
 - Entity ticks are now measured too. New ranking: `/tickscope top entities`. Entity time counts towards the mod and chunk rankings and the hints.

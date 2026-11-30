@@ -115,21 +115,21 @@ public final class ProfilerSession {
     public static void record(Level level, BlockPos pos, BlockEntity be, long nanos) {
         ResourceLocation id = TYPE_IDS.computeIfAbsent(be.getType(), ProfilerSession::idOf);
         totalNanos += nanos;
-        TYPES.computeIfAbsent(id, k -> new Stat()).add(nanos);
+        TYPES.computeIfAbsent(id, k -> new Stat()).add(nanos, elapsedTicks);
         long chunk = ChunkPos.asLong(pos.getX() >> 4, pos.getZ() >> 4);
-        CHUNKS.computeIfAbsent(new ChunkKey(level.dimension(), chunk), k -> new Stat()).add(nanos);
+        CHUNKS.computeIfAbsent(new ChunkKey(level.dimension(), chunk), k -> new Stat()).add(nanos, elapsedTicks);
         Stat p = POSITIONS.computeIfAbsent(new PosKey(level.dimension(), pos.asLong()), k -> new Stat());
         p.type = id;
-        p.add(nanos);
+        p.add(nanos, elapsedTicks);
     }
 
     /** Called from the mixin on the server thread. */
     public static void recordEntity(Level level, Entity entity, long nanos) {
         ResourceLocation id = BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType());
         totalNanos += nanos;
-        ENTITY_TYPES.computeIfAbsent(id, k -> new Stat()).add(nanos);
+        ENTITY_TYPES.computeIfAbsent(id, k -> new Stat()).add(nanos, elapsedTicks);
         long chunk = ChunkPos.asLong(entity.blockPosition().getX() >> 4, entity.blockPosition().getZ() >> 4);
-        CHUNKS.computeIfAbsent(new ChunkKey(level.dimension(), chunk), k -> new Stat()).add(nanos);
+        CHUNKS.computeIfAbsent(new ChunkKey(level.dimension(), chunk), k -> new Stat()).add(nanos, elapsedTicks);
     }
 
     private static ResourceLocation idOf(BlockEntityType<?> type) {

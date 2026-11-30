@@ -121,8 +121,12 @@ public final class Report {
             if (i > n) break;
             double ms = r.stat.nanos / 1_000_000.0 / ticks;
             double share = r.stat.nanos * 100.0 / total;
-            MutableComponent line = Component.literal(String.format(Locale.ROOT, " %2d. %-34s %6.3f ms/t %5.1f%%",
-                    i, shorten(r.label, 34), ms, share)).withStyle(ChatFormatting.WHITE);
+            MutableComponent line = Component.literal(String.format(Locale.ROOT, " %2d. %-30s %6.3f ms/t %5.1f%%",
+                    i, shorten(r.label, 30), ms, share)).withStyle(ChatFormatting.WHITE);
+            if (r.stat.worstTickNanos() > 0) {
+                line.append(Component.literal(String.format(Locale.ROOT, "  max %.1f ms", r.stat.worstTickMillis()))
+                        .withStyle(ChatFormatting.GRAY));
+            }
             if (r.action != null) line.append(Component.literal("  ")).append(r.action);
             out.add(line);
             i++;
@@ -278,6 +282,7 @@ public final class Report {
             o.addProperty("msPerTick", r.stat.nanos / 1_000_000.0 / ticks);
             o.addProperty("totalMs", r.stat.nanos / 1_000_000.0);
             o.addProperty("ticks", r.stat.ticks);
+            if (r.stat.worstTickNanos() > 0) o.addProperty("worstTickMs", r.stat.worstTickMillis());
             arr.add(o);
         }
         return arr;
